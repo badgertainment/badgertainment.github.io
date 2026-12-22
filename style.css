@@ -41,15 +41,18 @@ img{max-width:100%}
 section{scroll-margin-top:78px}
 
 /* home */
-.hero-art{display:block;width:100%;height:clamp(230px,39.6vw,640px);object-fit:cover;object-position:center;border-bottom:3px solid var(--ink)}
+/* the icons are a see-through picture; the rays behind them fade into the page pattern */
+.hero-top{position:relative;isolation:isolate;padding-top:24px}
+.hero-top::before{content:"";position:absolute;inset:0 0 -150px;z-index:-1;background:url(/img/hero-rays.jpg) center top/cover no-repeat;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.hero-art{display:block;width:min(1480px,100% - 40px);height:auto;margin:0 auto}
 .hero{padding:0 20px}
-.hero-card{position:relative;max-width:940px;margin:-12px auto 0;text-align:center}
+.hero-card{position:relative;max-width:940px;margin:36px auto 0;text-align:center}
 .hero-in{padding:6px 24px 10px}
 .kicker{margin:0 0 6px;text-transform:uppercase;letter-spacing:.13em;font-weight:800;font-size:14px;color:var(--brick)}
 .hero h1{font-size:clamp(32px,4.6vw,52px)}
 .lead{font-size:20px;color:#40332b;max-width:660px;margin:12px auto 20px}
 .cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.stats{max-width:1240px;margin:26px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.stats{max-width:1240px;margin:36px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
 .stats div{background:var(--paper);border:3px solid var(--ink);border-radius:var(--wob);padding:10px 8px 12px;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.28)}
 .stats div:nth-child(even){transform:rotate(-1deg)}
 .stats div:nth-child(odd){transform:rotate(.8deg)}
@@ -57,11 +60,11 @@ section{scroll-margin-top:78px}
 .stats div:nth-child(3n+2) b{color:var(--teal)}
 .stats div:nth-child(3n) b{color:#4d6a30}
 .stats span{color:var(--soft);font-size:16px;font-weight:700}
-.series{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.series{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
 .ser{display:block;transition:transform .2s}
 .ser img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.28))}
 .ser:hover{transform:translateY(-4px) rotate(-.6deg)}
-.packs{margin-top:44px}
+.packs{margin-top:36px}
 .sheet-in{padding:6px 14px 12px}
 .sechead{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-bottom:22px}
 .sechead .rb img,.about .rb img,.contact .rb img,.nf .rb img{height:76px}
@@ -90,12 +93,12 @@ section{scroll-margin-top:78px}
 .dread .card:hover h3{color:#f0b650}
 .dread .tag{border-color:#0f0b0a}
 .dread .tag.store{border-color:#8c7a66;color:#e9d8b6}
-.bundles{margin-top:44px}
+.bundles{margin-top:36px}
 .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .bgrid a{border:22px solid transparent;border-image:url(/img/ui/paper-gold.webp) 38 fill/22px stretch;padding:2px 6px 4px;text-decoration:none;color:var(--ink);font-weight:400;transition:transform .2s}
 .bgrid a:hover{transform:translateY(-3px) rotate(-.7deg)}
 .bgrid b{display:block;font-family:Caprasimo,Georgia,serif;font-weight:400;font-size:22px;line-height:1.2;color:#a23218;margin-bottom:5px}
-.about{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;margin-top:44px;align-items:start}
+.about{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;margin-top:36px;align-items:start}
 .about p{margin:12px 0}
 .lead2{font-size:21px;font-weight:700}
 .box .rb img{height:58px}
@@ -170,6 +173,7 @@ table.more td:first-child{color:var(--soft);width:120px;font-weight:800}
 .lb-x{top:18px;right:18px}.lb-p{left:18px}.lb-n{right:18px}
 
 @media(max-width:960px){
+.topbar nav a.nav-x{display:none}
 .stats{grid-template-columns:repeat(3,1fr)}
 .cols{grid-template-columns:minmax(0,1fr)}
 .right{display:grid;grid-template-columns:repeat(2,1fr)}
@@ -184,7 +188,8 @@ body{font-size:17px;background-size:360px}
 .topbar nav{gap:13px}.topbar nav a{font-size:15px}.tb-in{padding:0 12px}
 .topbar nav a.nav-itch,.topbar nav a.nav-x{display:none}
 .topbar .brand{font-size:17.5px;gap:7px}.brand img{width:36px;height:36px}
-.hero-card{margin-top:-10px}
+.hero-top{padding-top:14px}.hero-art{width:calc(100% - 16px)}
+.hero-card,.stats,.series,.packs,.bundles,.about{margin-top:24px}
 .stats{grid-template-columns:repeat(2,1fr);gap:12px}
 .series{grid-template-columns:1fr}
 .rb img{height:50px}
