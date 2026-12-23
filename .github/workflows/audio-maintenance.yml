@@ -1,0 +1,41 @@
+name: Verify and clean the Horror Audio release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/audio-maintenance.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Preserve the exact website and replace the preview-bearing release history
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=a6fb879de6f1be1faf4b9c082fe9ee8b7910f891
+          test "$(git rev-parse HEAD~6)" = "$base"
+          test "$(git rev-parse HEAD~1^{tree})" = 3bf0576a244ca59717ff9bf2432fd0a572d80310
+          test "$(git diff --name-only HEAD~1 HEAD)" = .github/workflows/audio-maintenance.yml
+          dir=packs/psx-horror-audio/listen/previews
+          git ls-tree -r HEAD~5 -- "$dir" | cut -d' ' -f3 | cut -f1 | sort -u > "$RUNNER_TEMP/clips"
+          test "$(wc -l < "$RUNNER_TEMP/clips")" -eq 473
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          clean=$(git commit-tree HEAD^{tree} -p "$base" -m 'Publish Horror Audio 4.1 with the mixed 74-second reel')
+          git diff --exit-code HEAD "$clean"
+          verify() {
+            git rev-list --objects "$1" | cut -d' ' -f1 | sort -u > "$RUNNER_TEMP/reachable"
+            test -z "$(comm -12 "$RUNNER_TEMP/clips" "$RUNNER_TEMP/reachable")"
+            test -z "$(git log -1 --format=%H "$1" -- "$dir")"
+          }
+          verify "$clean"
+          git push --quiet --force-with-lease=refs/heads/main:"$GITHUB_SHA" origin "$clean:refs/heads/main"
+          git fetch --quiet origin main
+          test "$(git rev-parse FETCH_HEAD)" = "$clean"
+          verify FETCH_HEAD
+          echo 'Verified all 473 clips are absent from main and the website tree is unchanged.'
