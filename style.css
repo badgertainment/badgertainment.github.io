@@ -292,3 +292,11 @@ html:has(dialog.lb[open]){overflow:hidden}
 dialog.lb .lb-n,dialog.lb .lb-p{bottom:12px}
 dialog.lb img{max-height:calc(100dvh - 156px)}
 }
+
+.guide .showcase{margin:14px 0 26px;max-width:100%}
+.guide .showcase video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;background-color:#231d18;border-radius:8px;object-fit:contain;box-shadow:0 3px 0 #55391d22}
+.guide .showcase .hero-media{margin-bottom:0}
+.guide .showcase figcaption{font-size:16px;color:var(--soft);line-height:1.35;margin-top:10px}
+.guide .showcase a,.guide .try-now a{font-weight:800;text-underline-offset:3px}
+.guide .try-now{padding:.75em .9em;margin:16px 0;background:#fff7e2;border-left:5px solid #cd6932;border-radius:4px;font-size:17px}
+.guide :target{scroll-margin-top:92px}
