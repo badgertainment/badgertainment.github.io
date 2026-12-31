@@ -38,7 +38,7 @@ code{font-size:.95em;overflow-wrap:anywhere}
 <main>
 <header><div><p class="brand">Badgertainment · Cozy Cursors 2.0</p>
 <h1>Hotspot repair</h1>
-<p>Make 269 pointer combinations click at the arrow tip. Create a ZIP of replacement files from your own copy.</p>
+<p>For the original 2.0 files only. The 2.0.1 downloads already include all 269 arrow-tip fixes. Use this tool to update an older copy offline.</p>
 </div>
 <svg viewBox="0 0 136 144" aria-hidden="true">
 <g stroke="#432416" stroke-linejoin="round" stroke-width="4">
@@ -117,7 +117,7 @@ async function repair(files,progress=()=>{}){
   if(!file||file.size>500000)throw Error('Missing or unexpected file — '+path+'. Choose a fresh, complete download.');
   const input=new Uint8Array(await file.arrayBuffer());
   const hash=await digest(input);
-  if(hash!==after){
+  if(hash!==after && !(path.endsWith('hotspots.json') && hash==='8996c956fed347d48697ceea54510eee89d5198fec475965267c5c83d0173cb6')){
    if(hash!==before)throw Error('Unrecognised or edited file — '+path+'. Choose a fresh, complete download.');
    const output=patch(path,input);
    if(await digest(output)!==after)throw Error('Could not verify the replacement for '+path+'.');

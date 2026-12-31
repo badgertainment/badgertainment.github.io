@@ -27,14 +27,14 @@
 <div class="banner"><img src="/packs/cursors/header.png" alt="" width="1920" height="560"></div>
 <div class="cols">
 <div class="left">
-<p class="route"><a href="/#ui">← UI</a><span>itch.io edition · 2.0</span></p>
+<p class="route"><a href="/#ui">← UI</a><span>itch.io edition · 2.0.1</span></p>
 <h1 class="ptitle">Cozy Cursors</h1><p class="ptag">Change the cursor as a player mines, fishes or shops. All 795 cursors include a click point for each size.</p>
 <div class="buybox">
 <div><b>795 cursors · 10 color themes</b><span>PNG in 32, 48, 64, 128 and 256 px, Windows CUR, CSS, JSON and CSV</span></div>
 <div class="buybtns"><a href="https://badgertainment.itch.io/cozy-cursors" class="btn" rel="noopener">Get it on itch.io</a><a href="/packs/free_sampler/">Browse the free sampler</a></div>
 </div>
-<div class="try-now"><a href="/packs/cursors/Cozy-Cursors-Free.zip" download>Try 3 Windows cursors</a> · 40 KB ZIP<br><a href="#hotspots">Using arrow combinations in 2.0?</a> Check the click positions below.</div>
-<figure class="showcase" id="preview"><video preload="none" playsinline controls muted loop poster="/packs/cursors/preview.jpg" src="/packs/cursors/preview.mp4" aria-label="A red dot marks where the leaf pointer, glove and watering can click in a garden."><a href="/packs/cursors/preview.mp4">Watch the model or animation preview</a></video><figcaption>The red dot shows the click point at 64 px in the free sample. This example includes the arrow-tip fix for the watering can. <a href="/packs/cursors/preview.mp4">Open silent video</a></figcaption></figure>
+<div class="try-now"><a href="/packs/cursors/Cozy-Cursors-Free.zip" download>Try 3 Windows cursors</a> · 40 KB ZIP<br><a href="#hotspots">Updating from 2.0?</a> See which files to replace.</div>
+<figure class="showcase" id="preview"><video preload="none" playsinline controls muted loop poster="/packs/cursors/preview.jpg" src="/packs/cursors/preview.mp4" aria-label="A red dot marks where the leaf pointer, glove and watering can click in a garden."><a href="/packs/cursors/preview.mp4">Watch the model or animation preview</a></video><figcaption>The red dot shows the click point at 64 px in the free sample. The watering can uses the same arrow tip as the full pack. <a href="/packs/cursors/preview.mp4">Open silent video</a></figcaption></figure>
 <div class="desc">
 <h2 class="rb"><img src="/img/ui/h-what-s-inside.webp?v=2" alt="What’s inside" width="582" height="144" loading="lazy"></h2>
 <ul>
@@ -44,16 +44,16 @@
 
 <h2 class="rb"><img src="/img/ui/h-easy-to-use.webp?v=2" alt="Easy to use" width="526" height="144" loading="lazy"></h2>
 <dl>
-<dt id="hotspots">Arrow combinations in 2.0</dt><dd>269 of the 290 combinations place the click on the item instead of the arrow tip. <a href="/packs/cursors/repair/">Open the hotspot repair tool</a> for an optional fix. Choose an unmodified, extracted copy of the main or Godot folder. The tool runs locally and creates a separate patch. Back up your project before applying it.</dd>
+<dt id="hotspots">Arrow clicks in 2.0.1</dt><dd>All 290 arrow combinations click at the arrow tip. The main pack and the Godot project include all 269 corrections. If you have 2.0, download the update or run the <a href="/packs/cursors/repair/">offline repair tool</a> on an unmodified copy.</dd>
 <dt>Windows and web</dt><dd>Use the CUR files for embedded hotspots on Windows. For a web game, keep the supplied CSS with its cursor images.</dd>
 <dt>Custom cursor</dt><dd>Choose a PNG size and read the matching click point from JSON or CSV. Test it on a small target before setting a hover action.</dd>
-<dt>Godot 4.3+</dt><dd>Open the 2.0 garden demo and try CozyCursors.use(&quot;mine&quot;) with the included autoload.</dd>
+<dt>Godot 4.3+</dt><dd>Open the garden demo and try <code>CozyCursors.use(&quot;mine&quot;)</code>. For exports, include the cursor textures and add <code>cozy_cursors/hotspots.json</code> to the non-resource export filter.</dd>
 </dl>
 <details><summary>Choose your itch.io download</summary><ul class="specs">
-<li><span>Cozy Cursors 2.0 (795 cursors, PNG + CUR + CSS)</span><span>86 MB</span></li>
-<li><span>Godot 4 project 2.0 (CozyCursors autoload + garden demo)</span><span>13 MB</span></li>
+<li><span>Cozy Cursors 2.0.1 (795 cursors, PNG + CUR + CSS)</span><span>86 MB</span></li>
+<li><span>Godot 4 project 2.0.1 (CozyCursors autoload + garden demo)</span><span>13 MB</span></li>
 </ul></details>
-<details><summary>Updating an existing project</summary><p>All 288 original cursor names carry over. Version 2.0 adds 507 cursors. The standalone Unity package is for Version 1.</p></details>
+<details><summary>Updating an existing project</summary><p>Back up your project. For the main 2.0 pack, replace <code>CUR/pointer_combos</code>, <code>hotspots.json</code>, <code>hotspots.csv</code> and <code>cursors.css</code>. Refresh any coordinates copied into your own code. In Godot, replace only <code>cozy_cursors/hotspots.json</code> and restart the scene. Artwork and file paths are unchanged.</p><p>All 288 original names carry over from Version 1. The standalone Unity package is for Version 1.</p></details>
 
 <h2 class="rb"><img src="/img/ui/h-license.webp?v=2" alt="License" width="436" height="144" loading="lazy"></h2>
 <p>The itch.io edition allows personal and commercial use. Credit is optional. Keep the source files out of standalone distribution and other asset libraries.</p>
