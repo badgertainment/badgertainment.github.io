@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stalker Chase Kit · Badgertainment</title>
+<meta name="description" content="Choose the Unity chase, the prop inspection room or the Godot model gallery. Check the ten hiding place types and the office key route.">
+<link rel="canonical" href="https://badgertainment.github.io/fab/psx-stalker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Badgertainment">
+<meta property="og:title" content="Stalker Chase Kit · Badgertainment">
+<meta property="og:description" content="Choose the Unity chase, the prop inspection room or the Godot model gallery. Check the ten hiding place types and the office key route.">
+<meta property="og:url" content="https://badgertainment.github.io/fab/psx-stalker/">
+<meta property="og:image" content="https://badgertainment.github.io/fab/psx-stalker/hide.jpg">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/Caprasimo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/fab/guide.css?v=1">
+<link rel="stylesheet" href="/fab/library.css?v=1">
+</head>
+<body class="fab-guide">
+<header class="topbar"><div class="tb-in">
+<a class="brand" href="/" aria-label="Badgertainment home"><img src="/img/logo.png" alt="" width="44" height="44"><span>Badgertainment</span></a>
+<nav aria-label="Main"><a href="/fab/">Fab guides</a><a class="nav-x" href="/#packs">itch.io packs</a><a href="#help">Support</a><a class="nav-itch nav-fab" href="https://www.fab.com/sellers/Badgertainment">Fab store</a></nav>
+</div></header>
+<main>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/fab/">Fab guides</a><span aria-hidden="true">/</span>PSX Dread</nav>
+<section class="intro"><div><p class="eyebrow">PSX Dread · 2.0 · 90 models</p>
+<h1>Stalker Chase Kit</h1><p class="hook">Slip past two patrols, take the office key and get back to the service exit. Start in the sandbox to learn how a hiding place works.</p>
+<div class="steps"><a class="btn ghost" href="https://vimeo.com/1253151492">Watch the chase ↗</a><a href="#start">Choose a scene</a></div></div>
+<figure><img class="shot" src="hide.jpg" alt="The player looks out from under a desk as the Nurse enters the room." width="1920" height="1080"><figcaption>The 66-second preview shows the original chase. The 2.0 prop room is a separate scene.</figcaption></figure></section>
+<article class="sheet editions" id="start"><p class="eyebrow">Unity 2022.3 or Unity 6</p><h2>Play the chase</h2>
+<p class="hint">In a fresh project, check for Unity UI <code>com.unity.ugui</code> in Package Manager. Import the full Unity package. Open <code>Assets/PSXDread/Stalker/Scenes</code> and choose a scene.</p>
+<div class="engines">
+<section><h3>Stalker_Sandbox</h3><p>One stalker, one survivor and three hiding places. Press Play, approach an empty spot and press <kbd>E</kbd> to hide. Press it again to leave.</p>
+<p>Use a prefab from <code>Prefabs/HideSpots/Interactive</code> in your own level. Keep the view point, search point and door anchor together.</p></section>
+<section><h3>Demo_Stalker</h3><p>Explore the hospital with <kbd>WASD</kbd>. Hold <kbd>Shift</kbd> to run or <kbd>Ctrl</kbd> to crouch. Use <kbd>Tab</kbd> for items and tap <kbd>E</kbd> repeatedly to break a grab.</p>
+<p>The Janitor and Nurse patrol a ward with two survivors and ten types of hiding place. <a href="ward.jpg">Open the floor plan ↗</a></p></section></div>
+<section class="block tryit" id="marionette"><div><p class="eyebrow">The Marionette Room</p><h2>Inspect the 12 new props</h2>
+<p>Open <code>Stalker/Foundry/Scenes/Inspect_Stalker.unity</code> under <code>Assets/PSXDread</code>. The room shows 12 additions and four original props with switchable finishes.</p>
+<ol><li>Move between the 16 displays with <kbd>A</kbd> and <kbd>D</kbd>. Drag to turn an object.</li>
+<li>Press <kbd>E</kbd> to move an articulated part or toggle rotation. Try the marionette’s head.</li>
+<li>Press <kbd>F</kbd> to change the light. Use <kbd>Tab</kbd> on a classic prop to compare finishes.</li></ol></div>
+<figure><a href="props.jpg"><img src="props.jpg" width="1920" height="1080" loading="lazy" alt="The twelve new models, including a marionette, a rocking horse and a miniature stage."></a><figcaption>Open the full sheet. Seven props have moving parts.</figcaption></figure></section>
+<div class="block"><h2>Use the art in another engine</h2><div class="engines">
+<section><h3>Portable 3D library</h3><p>Extract the complete archive. <code>Catalog.csv</code> lists 78 original models and 12 additions. The Compatibility folder repeats earlier formats. Keep those separate when counting models.</p></section>
+<section><h3>Godot 4.7 gallery</h3><p>Import <code>project.godot</code> and open <code>Gallery.tscn</code>. The five rigs contain 250 animation clips. Each stalker has 38 and each survivor has 68. <code>Clips.csv</code> in the portable archive lists the names and lengths.</p></section>
+</div></div>
+<div class="block"><h2>Scene help</h2><details><summary>Where is the key ring? (Demo spoilers)</summary><p>From the lobby, head west along the corridor. Take the third door on the north side. The key ring is on the office floor near the files. Hide under the desk if the Nurse approaches. Return to the lobby and use the ring on the east service exit.</p></details>
+<details><summary>Why does the Unity scene have missing behaviours?</summary><p>Check that Unity UI is installed. Keep <code>Assets/PSXDread/Core</code> with <code>Assets/PSXDread/Stalker</code>. If the problem started after another PSX Dread import, read the shared Core notes in section 10 of the Stalker README.</p></details>
+<details><summary>Why are my materials pink in URP?</summary><p>Choose <strong>Tools → PSX Horror Props → Set Up for URP</strong>. This loads the included URP shader and converts the PSX materials in your project. Try it in a clean project first. For Built-in, use <strong>Convert Materials to Built-in</strong>.</p></details>
+<details><summary>Why is the enemy missing in Godot?</summary><p>The Godot 4.7 project is a model gallery. Open <code>Gallery.tscn</code> and search for Janitor to inspect a rig and its clips. For the playable chase, choose the Unity package.</p></details>
+<details><summary>Why does the model look larger in the gallery?</summary><p>The turntable fits each subject to the camera. Read the dimensions in <code>Catalog.csv</code> for the imported size in metres. Choose the GLB for a quick look or open the source with its texture folders in place.</p></details></div>
+<div class="block rel"><strong>More guides</strong> <a href="/fab/asylum/">Abandoned Asylum →</a> <a href="/fab/psx-footsteps/">Footsteps and body movement →</a></div>
+<div class="help" id="help"><p><strong>Need a hand?</strong> Send the pack name, the file or version you downloaded, your engine, operating system and the step that failed. Include the exact error if you have one.</p><a href="mailto:badgertainment@gmail.com">badgertainment@gmail.com</a></div></article>
+<footer class="foot"><span>© 2027 Badgertainment</span><a href="/fab/">All Fab guides</a><a href="/">Full catalogue</a></footer>
+</main>
+</body>
+</html>
