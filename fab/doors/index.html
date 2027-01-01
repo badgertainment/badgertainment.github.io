@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic Doors &amp; Interactions for Fab · Badgertainment</title>
+<meta name="description" content="Watch the 60-second demonstration, open Interaction Lab in Unity or Unreal Engine 5.8 and connect the hearing event to a guard.">
+<link rel="canonical" href="https://badgertainment.github.io/fab/doors/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Badgertainment">
+<meta property="og:title" content="Dynamic Doors &amp; Interactions for Fab · Badgertainment">
+<meta property="og:description" content="Watch the 60-second demonstration, open Interaction Lab in Unity or Unreal Engine 5.8 and connect the hearing event to a guard.">
+<meta property="og:url" content="https://badgertainment.github.io/fab/doors/">
+<meta property="og:image" content="https://badgertainment.github.io/fab/doors/cover.jpg">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/Caprasimo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/fab/guide.css?v=1">
+</head>
+<body class="fab-guide">
+<header class="topbar"><div class="tb-in">
+<a class="brand" href="/" aria-label="Badgertainment home"><img src="/img/logo.png" alt="" width="44" height="44"><span>Badgertainment</span></a>
+<nav aria-label="Main"><a href="/fab/">Fab guides</a><a class="nav-x" href="/#packs">itch.io packs</a><a href="#help">Support</a><a class="nav-itch nav-fab" href="https://www.fab.com/sellers/Badgertainment">Fab store</a></nav>
+</div></header>
+<main>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/fab/">Fab guides</a><span aria-hidden="true">/</span>Game systems</nav>
+<section class="intro"><div><p class="eyebrow">Fab edition · Single player</p>
+<h1>Dynamic Doors &amp; Interactions</h1><p class="hook">Can a guard hear a drawer slam through a closed door? Run the test in Interaction Lab, then use the same hearing event in your own game.</p>
+<div class="steps"><a class="btn ghost" href="#start">Choose your engine</a><a href="https://www.fab.com/listings/d16fa55c-1e81-4d19-be98-5797d5362266">View on Fab ↗</a></div></div>
+<figure id="preview"><video class="shot" title="Dynamic Doors &amp; Interactions demonstration" controls playsinline preload="none" poster="/fab/doors/cover.jpg" width="1920" height="1080"><source src="/fab/doors/doors-demo.mp4" type="video/mp4"><track kind="chapters" src="/fab/doors/chapters.vtt" srclang="en" label="Chapters" default><a href="/fab/doors/doors-demo.mp4">Open the video</a></video><figcaption>1 min · Unity and Unreal footage with studio renders. The corridor on the cover is a presentation set.</figcaption></figure></section><article class="sheet" id="start">
+<p class="eyebrow">First run</p>
+<h2>Open Interaction Lab</h2>
+<p class="hint">Choose the file for your engine in your Fab library. Both editions include a guide, two playable scenes, 16 interactive models and 130 sounds.</p>
+<div class="engines">
+<section><h3>Unity</h3><p class="engine-label">2022.3 LTS or Unity 6 · Built-in or URP</p>
+<code class="file">doors_manual.unitypackage</code>
+<ol><li>Import the package into a clean project. Open <code>Assets/<wbr>DynamicDoorsInteractions/<wbr>Scenes/<wbr>InteractionLab</code>.</li>
+<li>Built-in materials are ready. If your project uses URP, choose <strong>Tools → Dynamic Doors → Materials → Universal RP</strong> before pressing Play.</li>
+<li>Press Play. Point at a door and press <kbd>E</kbd>. Hold the left mouse button and drag to take over mid-swing.</li></ol>
+</section>
+<section><h3>Unreal Engine</h3><p class="engine-label">5.8 · Blueprint project</p>
+<code class="file">unreal_<wbr>dynamicdoorsinteractions_<wbr>ue58.zip</code>
+<ol><li>Extract the project and open <code>DynamicDoorsInteractions<wbr>.uproject</code>.</li>
+<li>Under <code>Content/<wbr>DynamicDoorsInteractions/<wbr>Maps</code>, open <code>L_InteractionLab</code> and press Play.</li>
+<li>Use <kbd>WASD</kbd> to move, <kbd>E</kbd> to interact and <kbd>F</kbd> to push. Press <kbd>R</kbd> to restart the map and clear the sample inventory.</li></ol></section>
+</div>
+<section class="block tryit"><div><p class="eyebrow">Try it · Unreal Engine</p><h2>Same drawer, different result</h2>
+<ol><li>Close the light wood door marked <strong>D02</strong>. Open the nearby freestanding nightstand drawer all the way.</li>
+<li>Aim at the open drawer and press <kbd>F</kbd> to slam it. Watch the guard on the other side.</li>
+<li>Open D02 and repeat from the same spot. The guard should now turn. You can also inspect <strong>Heard Count</strong> on <code>BP_RoomLink</code>.</li></ol></div>
+<figure><a href="/fab/doors/hearing.jpg"><img src="/fab/doors/hearing.jpg" alt="The same drawer impact with an open and a closed doorway" width="1920" height="1080" loading="lazy"></a><figcaption>Impact strength, distance and door position affect the hearing event. It works even with the game muted.</figcaption></figure>
+</section>
+<section class="block"><h2>Connect the room to your game</h2><details><summary>Where is the apartment demo?</summary><p>Open <code>TheApartment</code> in Unity or <code>L_TheApartment</code> in Unreal. Start with the nightstand beside the bedroom door. The key, staff locker, card and breaker form one access puzzle.</p></details>
+<details><summary>How do I fit a different door?</summary><p>Keep the frame and moving panel separate. In Unity, select the moving mesh and use <strong>Tools → Dynamic Doors → Bind moving part</strong>. In Unreal, duplicate a model Blueprint and set the stationary mesh, moving mesh, hinge and collision bounds. For a drawer, use the slide vector.</p></details>
+<details><summary>How do I connect a guard or inventory?</summary><p>In Unity, bind <code>NoiseListener.onHeard</code> and implement <code>IAccessInventory</code> for your own items. In Unreal, override <code>HearImpact</code> on <code>BP_RoomLink</code>. For an external inventory, enable <strong>Using External</strong> and supply the key and card states before <code>Operate</code>.</p></details>
+<details><summary>Why does the guard ignore an impact?</summary><p>First try the supplied lab. Make sure the drawer reaches full travel before you push it. In a custom Unreal room, check the observer, the doorway plane and the single door marked <strong>Is Portal</strong>. The example covers one opening between two rooms.</p></details>
+<details><summary>Which platforms were tested?</summary><p>The original demos were tested on macOS with keyboard and mouse. Windows is listed on Fab but was not part of those checks. The illustrated guide is in the Unity Documentation folder or at the Unreal project root.</p></details></section><div class="help" id="help"><p><strong>Need a hand?</strong> Send the pack name, the file or version you downloaded, your engine, operating system and the step that failed. Include the exact error if you have one.</p><a href="mailto:badgertainment@gmail.com">badgertainment@gmail.com</a></div></article>
+<footer class="foot"><span>© 2027 Badgertainment</span><a href="/fab/">All Fab guides</a><a href="/">Full catalogue</a></footer>
+</main>
+</body>
+</html>

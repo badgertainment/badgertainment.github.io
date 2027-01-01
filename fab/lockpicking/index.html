@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic Lockpicking &amp; Puzzle System for Fab · Badgertainment</title>
+<meta name="description" content="Open Gallery in Unity or the UE 5.8 Mac starter, try station 07 and connect a solved event to your own door.">
+<link rel="canonical" href="https://badgertainment.github.io/fab/lockpicking/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Badgertainment">
+<meta property="og:title" content="Dynamic Lockpicking &amp; Puzzle System for Fab · Badgertainment">
+<meta property="og:description" content="Open Gallery in Unity or the UE 5.8 Mac starter, try station 07 and connect a solved event to your own door.">
+<meta property="og:url" content="https://badgertainment.github.io/fab/lockpicking/">
+<meta property="og:image" content="https://badgertainment.github.io/fab/lockpicking/cover.jpg">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/Caprasimo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/fab/guide.css?v=1">
+</head>
+<body class="fab-guide">
+<header class="topbar"><div class="tb-in">
+<a class="brand" href="/" aria-label="Badgertainment home"><img src="/img/logo.png" alt="" width="44" height="44"><span>Badgertainment</span></a>
+<nav aria-label="Main"><a href="/fab/">Fab guides</a><a class="nav-x" href="/#packs">itch.io packs</a><a href="#help">Support</a><a class="nav-itch nav-fab" href="https://www.fab.com/sellers/Badgertainment">Fab store</a></nav>
+</div></header>
+<main>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/fab/">Fab guides</a><span aria-hidden="true">/</span>Tools &amp; plugins</nav>
+<section class="intro"><div><p class="eyebrow">Fab edition · 42 stations</p>
+<h1>Dynamic Lockpicking &amp; Puzzle System</h1><p class="hook">Try the portrait vault, send a solved event to a door and take one puzzle into your own scene. Both engine editions work independently.</p>
+<div class="steps"><a class="btn ghost" href="#start">Choose your engine</a><a href="https://www.fab.com/listings/63050462-4c6c-45eb-b6f1-bfda7e2462b9">View on Fab ↗</a></div></div>
+<figure id="preview"><video class="shot" title="Dynamic Lockpicking &amp; Puzzle System demonstration" controls playsinline preload="none" poster="/fab/lockpicking/cover.jpg" width="1920" height="1080"><source src="/fab/lockpicking/lockpicking-demo.mp4" type="video/mp4"><track kind="chapters" src="/fab/lockpicking/chapters.vtt" srclang="en" label="Chapters" default><a href="/fab/lockpicking/lockpicking-demo.mp4">Open the video</a></video><figcaption>27 sec · Four Unity captures with the HUD hidden, followed by stills from the sample levels.</figcaption></figure></section><article class="sheet" id="start">
+<p class="eyebrow">First run</p>
+<h2>Pick the right download</h2>
+<p class="hint">Unity includes its three demo scenes. Unreal Engine needs the Mac plugin and a separate starter project. You can use either edition without another Dynamic pack.</p>
+<div class="engines">
+<section><h3>Unity</h3><p class="engine-label">2022.3 LTS or 6.0 · Built-in or URP</p>
+<code class="file">dynamiclocks.unitypackage</code>
+<ol><li>Import the complete package. Under Player settings, set <strong>Active Input Handling</strong> to <strong>Input Manager</strong> or <strong>Both</strong>. Restart if prompted.</li>
+<li>Open <code>Assets/<wbr>DynamicLockpicking/<wbr>Scenes/<wbr>Gallery</code> and press Play. The tour creates its own camera and audio listener.</li>
+<li>Use <kbd>Q</kbd> and <kbd>F</kbd> to browse stations. <kbd>H</kbd> shows hints. <kbd>Tab</kbd> switches between Gallery, Manor and Facility.</li></ol></section>
+<section><h3>Unreal Engine</h3><p class="engine-label">5.8 · Mac only · Apple silicon tested</p>
+<code class="file">dynamiclocks.zip + dynamiclocks_starter.zip</code>
+<ol><li>Install <strong>DynamicLocks</strong> for UE 5.8 through Fab. The code plugin supplies the puzzle logic and editor tools.</li>
+<li>In <strong>Additional files</strong>, get the starter ZIP. Extract it and open <code>DynamicLocksStarter<wbr>.uproject</code>.</li>
+<li>Open <strong>Showroom</strong> and press Play. The scene builds at runtime. <strong>Manor</strong> and <strong>Facility</strong> are the two story maps.</li></ol></section>
+</div>
+<section class="block tryit"><div><p class="eyebrow">Try it · Station 07</p><h2>Open the portrait vault</h2>
+<ol><li>In Gallery or Showroom, select <strong>07</strong>. Start with a fresh station and the dial at zero.</li>
+<li>Turn right to 3, left to 1, then right to 5. Press <kbd>E</kbd> to confirm each stop.</li>
+<li>Watch the vault open. Use the same sequence to check that your target receives one <strong>Solved</strong> event.</li></ol></div>
+<figure><a href="/fab/lockpicking/mechanisms.jpg"><img src="/fab/lockpicking/mechanisms.jpg" width="1920" height="1080" alt="A selection of playable stations from the puzzle collection" loading="lazy"></a><figcaption>Try one station in isolation before connecting a chain.</figcaption></figure>
+</section>
+<section class="block"><h2>Use a puzzle in your scene</h2><details><summary>How do I trigger my own door in Unity?</summary><p>Place <code>Prefabs/M007</code>, set a unique Instance ID and bind <strong>Solved</strong> to your door. Use <code>Mechanism.Command</code> from your input script. Commands 0 and 1 adjust, 2 and 3 select, and 4 confirms. Keep your own camera and controller.</p></details>
+<details><summary>How do I drive a station in Unreal Engine?</summary><p>Enable <strong>Show Plugin Content</strong>, place <code>BP_LockMechanism</code> and select a mechanism on its Station component. Bind <code>Solved</code> or <code>OpenDoor</code> to your actor. Your project handles custom timers and graph bindings. When cooking custom levels, add <code>/DynamicLocks</code> to <strong>Additional Asset Directories to Cook</strong>.</p></details>
+<details><summary>Where are the story routes?</summary><p>Open <strong>Manor</strong> for The Clockmaker or <strong>Facility</strong> for Last Lift. Press <kbd>V</kbd> to walk, use <kbd>WASD</kbd> to move and press <kbd>E</kbd> near the marked station. Test with a keyboard and mouse first. Physical controllers were not part of the original checks.</p></details>
+<details><summary>Which extras do I need?</summary><p><code>dynamiclocks_guides.zip</code> contains two illustrated 43-second walkthroughs, written instructions and a power-gated example. <code>dynamiclocks_sources.zip</code> contains the art, rig, audio and authoring files. You can run the demos without the source archive.</p></details>
+<details><summary>How do I test a chain?</summary><p>In Unity, open <strong>Tools → Northline → Puzzle Designer</strong>. Load <code>Examples/Vault.json</code>, validate the graph and assign the exported JSON and stations to a <code>PuzzleChain</code> component. In Unreal, use LockStudio to edit the graph, then connect the events in your project.</p></details></section><div class="help" id="help"><p><strong>Need a hand?</strong> Send the pack name, the file or version you downloaded, your engine, operating system and the step that failed. Include the exact error if you have one.</p><a href="mailto:badgertainment@gmail.com">badgertainment@gmail.com</a></div></article>
+<footer class="foot"><span>© 2027 Badgertainment</span><a href="/fab/">All Fab guides</a><a href="/">Full catalogue</a></footer>
+</main>
+</body>
+</html>
