@@ -13,7 +13,7 @@
     const value = params.get(field.name)
     if ([...field.options].some(option => option.value === value)) field.value = value
   }
-  let page = 0, libraries, files, matches
+  let page = 0, libraries, files, matches, cues
   const number = n => n.toLocaleString('en-US')
   const normalize = s => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[_\-.\/]/g,' ')
   const make = (type, text, cls) => {
@@ -30,7 +30,9 @@
     heading.append(make('strong', title), make('span',name.join(' · ')), make('span',(loop ? 'Loop' : 'Play once') + ' · ' + length))
     const place = make('div',null,'location')
     const details = make('details')
-    details.append(make('summary','Unreal Sound Wave'), make('code',unreal))
+    const related = cues[slug]?.[id] || []
+    details.append(make('summary', related.length ? 'Sound Wave and ' + related.length + ' Cue' + (related.length > 1 ? 's' : '') : 'Unreal Sound Wave'), make('code',unreal))
+    for (const cue of related) details.append(make('code',cue))
     place.append(make('b',libraries[slug][0]), make('code',wav), details)
     li.append(heading,place)
     return li
@@ -43,27 +45,33 @@
     list.replaceChildren(...matches.slice(start,end).map(item))
   }
   function filter() {
-    const tokens = normalize(query.value).split(/\s+/).filter(Boolean)
+    const literal = query.value.trim().toLowerCase().replaceAll('\\','/')
+    const tokens = normalize(literal).split(/\s+/).filter(Boolean)
     matches = files.filter(row =>
       (!pack.value || pack.value === row[0]) && (!scope.value || Number(scope.value) === row[5]) &&
-      tokens.every(word => row[8].includes(word)))
+      (literal.endsWith('.wav') ? ('/' + row[6].toLowerCase()).endsWith('/' + literal) : tokens.every(word => row[8].includes(word))))
     if (pack.value) {
-      const [name,,url,summary] = libraries[pack.value]
-      const a = make('a','Preview ' + name + ' on Vimeo ↗')
-      a.href = url
+      const [name,,,summary] = libraries[pack.value]
+      const a = make('a','Hear ' + name + ' · 8 s')
+      a.href = '#hear-' + pack.value
       preview.replaceChildren(a, document.createTextNode(' · ' + summary))
     } else preview.replaceChildren(...examples)
     page = 0
     render()
   }
   async function init() {
-    const res = await fetch('/fab/cozy-audio/catalogue.json')
+    const res = await fetch('/fab/cozy-audio/catalogue.json?v=2')
     if (!res.ok) throw new Error('Missing index')
     const data = await res.json()
     libraries = data[0]
     files = data[1]
+    cues = data[2] || {}
     if (files.length !== 5047 || Object.keys(libraries).length !== 11) throw new Error('Incomplete file index')
-    for (const row of files) row.push(normalize([libraries[row[0]][0],row[1],row[2],row[3],row[6],row[7]].join(' ')))
+    for (const row of files) row.push(normalize([libraries[row[0]][0],row[1],row[2],row[3],row[6],row[7],...(cues[row[0]]?.[row[1]] || [])].join(' ')))
+    const players = [...document.querySelectorAll('.audio-list audio')]
+    for (const player of players) player.addEventListener('play',()=>{
+      for (const other of players) if (other !== player && !other.paused) other.pause()
+    })
     query.addEventListener('input',filter)
     pack.addEventListener('change',filter)
     scope.addEventListener('change',filter)

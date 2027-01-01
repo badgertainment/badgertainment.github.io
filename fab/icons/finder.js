@@ -21,7 +21,7 @@
     const parameter = initial.get(field.name)
     if ([...field.options].some(option => option.value === parameter)) field.value = parameter
   }
-  const byArt = new Map(), byName = new Map()
+  const byArt = new Map(), byName = new Map(), byFilename = new Set()
   let all = [], hits = [], packs, page = 0
   function item(row) {
     const [id, title, category, file, nameGroup, imageGroup] = row
@@ -34,6 +34,13 @@
     location.append(make('b',info.name))
     const filename = make('code', path)
     location.append(filename)
+    const engineCategory = info.sections?.[category]
+    if (engineCategory) {
+      const ue = make('details')
+      const resource = '/Game/' + info.folder + '/Icons/' + engineCategory + '/T_' + file.slice(0,-4)
+      ue.append(make('summary','Unreal texture path'),make('code',resource))
+      location.append(ue)
+    }
     function badge(group, label, groupIndex, labelType) {
       const others = group.filter(r => r !== row)
       if (!others.length) return
@@ -76,29 +83,41 @@
   }
   function paint() {
     const from=page*pageSize, to=Math.min(from+pageSize,hits.length)
-    status.textContent=hits.length ? display(from+1)+'–'+display(to)+' of '+display(hits.length)+' entries' : 'No matches. Try a shorter search or clear the filters.'
+    status.textContent=hits.length ? display(from+1)+'–'+display(to)+' of '+display(hits.length)+(hits.length===1?' entry':' entries') : 'No matches. Try a shorter search or clear the filters.'
     previous.disabled=page===0
     next.disabled=to>=hits.length
     el('copy-note').textContent=''
     list.replaceChildren(...hits.slice(from,to).map(item))
   }
   function filter() {
-    const tokens=normalize(query.value.trim()).split(/\s+/).filter(Boolean)
+    const literal = query.value.trim().toLowerCase().replaceAll('\\','/')
+    const tokens = normalize(literal).split(/\s+/).filter(Boolean)
+    const filename = literal.split('/').pop()
+    const exact = byFilename.has(filename)
+    function matches(row) {
+      if (!exact) return tokens.every(t => row[6].includes(t))
+      if (row[3].toLowerCase() !== filename) return false
+      const path = packs[row[0]].folder.toLowerCase() + '/512px/' + filename
+      return path.endsWith(literal) || literal.endsWith('/' + path)
+    }
     hits=all.filter(row => (!pack.value || row[0]===pack.value) &&
-      (scope.value!=='filename'||row[4]) && (scope.value!=='art'||row[5]) &&
-      tokens.every(t=>row[6].includes(t)))
+      (scope.value!=='filename'||row[4]) && (scope.value!=='art'||row[5]) && matches(row))
     page=0
     paint()
   }
   async function init() {
-    const res=await fetch('/fab/icons/names.json')
+    const res=await fetch('/fab/icons/names.json?v=2')
     if (!res.ok) throw new Error('Index unavailable')
     const data=await res.json()
     packs=data[0]
     all=data[1]
     if (all.length!==14544 || Object.keys(packs).length!==13) throw new Error('Incomplete index')
     for (const row of all) {
-      row.push(normalize(row[1]+' '+row[2]+' '+row[3]))
+      byFilename.add(row[3].toLowerCase())
+      const lib = packs[row[0]]
+      const region = lib.sections?.[row[2]] || ''
+      const resource = '/Game/' + lib.folder + '/Icons/' + region + '/T_' + row[3].slice(0,-4)
+      row.push(normalize([row[1],row[2],row[3],resource].join(' ')))
       for (const [map, id] of [[byArt,row[5]],[byName,row[4]]]) {
         if (id) {
           if (!map.has(id)) map.set(id,[])

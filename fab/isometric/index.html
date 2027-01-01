@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozy Isometric model finder · Badgertainment</title>
+<meta name="description" content="Search 11,281 models, compare file dimensions, and see which assets appear in 185 example scenes in five Cozy Isometric packs.">
+<link rel="canonical" href="https://badgertainment.github.io/fab/isometric/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Badgertainment">
+<meta property="og:title" content="Cozy Isometric model finder · Badgertainment">
+<meta property="og:description" content="Search 11,281 models, compare file dimensions, and see which assets appear in 185 example scenes in five Cozy Isometric packs.">
+<meta property="og:url" content="https://badgertainment.github.io/fab/isometric/">
+<meta property="og:image" content="https://badgertainment.github.io/img/covers/isometric-farm.png">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/Caprasimo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/fab/guide.css?v=1">
+<link rel="stylesheet" href="/fab/catalogue.css?v=1">
+<link rel="stylesheet" href="/fab/library.css?v=1">
+<link rel="stylesheet" href="/fab/icons/finder.css?v=1">
+<link rel="stylesheet" href="/fab/isometric/models.css?v=1">
+<script defer src="/fab/section-link.js?v=1"></script>
+<script defer src="/fab/isometric/models.js?v=1"></script>
+</head>
+<body class="fab-guide">
+<header class="topbar"><div class="tb-in">
+<a class="brand" href="/" aria-label="Badgertainment home"><img src="/img/logo.png" alt="" width="44" height="44"><span>Badgertainment</span></a>
+<nav aria-label="Main"><a href="/fab/">Fab guides</a><a class="nav-x" href="/#packs">itch.io packs</a><a href="#help">Support</a><a class="nav-itch nav-fab" href="https://www.fab.com/sellers/Badgertainment">Fab store</a></nav>
+</div></header>
+<main>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/fab/">Fab guides</a><span aria-hidden="true">/</span>Isometric environments</nav>
+<div class="mast"><p class="eyebrow">5 Cozy sets · 185 example scenes</p><h1>Find a model in a scene</h1>
+<p class="hook">Choose a starting map to see its models. Compare dimensions and find each one in the GLB, FBX and Unreal Engine downloads.</p></div>
+<section class="sheet directory"><p class="eyebrow">Start with a scene</p><h2>Where would you like to build?</h2>
+<ul class="shelf"><li><a href="?pack=tycoon&amp;map=L_Grand_Opening#find"><img loading="lazy" src="/img/covers/isometric-tycoon.png" width="76" height="60" alt=""><span><strong>Tycoon Interiors</strong><small>1,956 models · 41 scenes</small><small>Open Grand Opening →</small></span></a></li><li><a href="?pack=town&amp;map=L_Main_Street#find"><img loading="lazy" src="/img/covers/isometric-town.png" width="76" height="60" alt=""><span><strong>Town &amp; Buildings</strong><small>2,629 models · 38 scenes</small><small>Open Main Street →</small></span></a></li><li><a href="?pack=nature&amp;map=L_Forest_Campsite#find"><img loading="lazy" src="/img/covers/isometric-nature.png" width="76" height="60" alt=""><span><strong>Nature &amp; Camping</strong><small>2,366 models · 33 scenes</small><small>Open Forest Campsite →</small></span></a></li><li><a href="?pack=farm&amp;map=L_Farmyard#find"><img loading="lazy" src="/img/covers/isometric-farm.png" width="76" height="60" alt=""><span><strong>Farm &amp; Village</strong><small>2,438 models · 38 scenes</small><small>Open Farmyard →</small></span></a></li><li><a href="?pack=fantasy&amp;map=L_Tavern_Hall#find"><img loading="lazy" src="/img/covers/isometric-fantasy.png" width="76" height="60" alt=""><span><strong>Fantasy</strong><small>1,892 models · 35 scenes</small><small>Open Tavern Hall →</small></span></a></li><li><a href="/fab/characters/"><img loading="lazy" src="/img/covers/isometric-characters.png" width="76" height="60" alt=""><span><strong>Characters &amp; pets</strong><small>Separate animation library</small><small>Explore 714 clips →</small></span></a></li></ul></section>
+<section class="sheet icon-search" id="find">
+<p class="eyebrow">11,281 model files · 1,844 piece IDs</p><h2>Model finder</h2>
+<p class="hint">Search for a prop, a variant or a filename. Try a <a href="?pack=farm&amp;q=chicken#find">chicken</a>, a <a href="?pack=nature&amp;q=lantern#find">lantern</a> or the <a href="?pack=fantasy&amp;map=L_Alchemist_Shop#find">alchemist’s shop</a>.</p>
+<form class="filters" id="filter" action="#find">
+<label>Find a model<input type="search" name="q" id="q" autocomplete="off" maxlength="125" placeholder="Name or model file"></label>
+<label>Pack<select id="pack" name="pack"><option value="">All five sets</option><option value="tycoon">Tycoon Interiors</option><option value="town">Town &amp; Buildings</option><option value="nature">Nature &amp; Camping</option><option value="farm">Farm &amp; Village</option><option value="fantasy">Fantasy</option></select></label>
+<label>Unreal scene<select id="map" name="map"><option value="">All models</option></select></label>
+<button type="reset">Clear</button></form>
+<div id="map-location"></div>
+<div class="result-bar"><p id="count" role="status">Loading the file list…</p>
+<div class="pages"><button id="prev" type="button" disabled>Previous</button><button id="next" type="button" disabled>Next</button></div></div>
+<noscript><p>Open models.csv from your download to browse the files without JavaScript.</p></noscript>
+<ul id="findings"></ul></section>
+<section class="sheet editions"><p class="eyebrow">First import</p><h2>Scale and placement</h2>
+<div class="engines"><section><h3>Unreal Engine 5.8</h3><p>Open the pack’s project, choose a map from <code>Maps</code> and press Play for the isometric camera. The grid is 100 units per metre. The front of a mesh faces +X.</p><p>For the full set, open <code>L_Overview</code>. Each pack has one overview in addition to its example scenes.</p></section>
+<section><h3>GLB or FBX</h3><p>Use one file per piece and variant. The grid is one metre. The pivot sits at the centre of the footprint. In Blender the front faces −Y.</p><p>For GLB, the palette is embedded. Use nearest filtering to keep colours sharp at tile edges.</p></section></div>
+<h2>Reading the results</h2>
+<details><summary>Do the counts include variations?</summary><p>Yes. One piece can appear in several colours, growth stages or layouts. Each variant has its own file. The same model in another format counts once in this index.</p></details>
+<details><summary>Which scenes use a model?</summary><p>The finder uses the Unreal map’s mesh references. Each result lists the matching example scenes and omits the full overview. Some variants only appear in the overview. A scene reference does not guarantee visibility from the starting camera.</p></details>
+<details><summary>Why are some triangle counts different?</summary><p>The source count comes from models.csv. The Unreal count comes from LOD 0 in UE 5.8.4. Use the number for the format you plan to ship. Dimensions follow the catalogue in width, depth and height order. Flat markings can have zero height.</p></details>
+<div class="help" id="help"><p><strong>Need a hand?</strong> Send the pack name, the file or version you downloaded, your engine, operating system and the step that failed. Include the exact error if you have one.</p><a href="mailto:badgertainment@gmail.com">badgertainment@gmail.com</a></div></section>
+<footer class="foot"><span>© 2027 Badgertainment</span><a href="/fab/">All Fab guides</a><a href="/">Full catalogue</a></footer>
+</main>
+</body>
+</html>
