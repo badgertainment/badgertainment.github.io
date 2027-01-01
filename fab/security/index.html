@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic Security &amp; Surveillance for Fab · Badgertainment</title>
+<meta name="description" content="Find the right keys for Night Shift on Unity and NightWatch in Unreal Engine. Compare gate controls, camera playback and the dispatch check.">
+<link rel="canonical" href="https://badgertainment.github.io/fab/security/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Badgertainment">
+<meta property="og:title" content="Dynamic Security &amp; Surveillance for Fab · Badgertainment">
+<meta property="og:description" content="Find the right keys for Night Shift on Unity and NightWatch in Unreal Engine. Compare gate controls, camera playback and the dispatch check.">
+<meta property="og:url" content="https://badgertainment.github.io/fab/security/">
+<meta property="og:image" content="https://badgertainment.github.io/img/series_dread.webp">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/Caprasimo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/fab/guide.css?v=1">
+<link rel="stylesheet" href="/fab/systems.css?v=1">
+<script defer src="/fab/security/console.js?v=1"></script>
+</head>
+<body class="fab-guide">
+<header class="topbar"><div class="tb-in">
+<a class="brand" href="/" aria-label="Badgertainment home"><img src="/img/logo.png" alt="" width="44" height="44"><span>Badgertainment</span></a>
+<nav aria-label="Main"><a href="/fab/">Fab guides</a><a class="nav-x" href="/#packs">itch.io packs</a><a href="#help">Support</a><a class="nav-itch nav-fab" href="https://www.fab.com/sellers/Badgertainment">Fab store</a></nav>
+</div></header>
+<main>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/fab/">Fab guides</a><span aria-hidden="true">/</span>Game systems</nav>
+
+<section class="intro">
+<div><p class="eyebrow">Night Shift &amp; NightWatch · Demo controls</p>
+<h1>Dynamic Security &amp; Surveillance</h1>
+<p class="hook">Choose your engine before you start a shift. In Unity, R controls gate B during play. In Unreal, R reloads the level and clears the recording.</p>
+<div class="steps"><a class="btn ghost" href="#start">Open the demo</a><a href="#dispatch">Finish a shift</a></div></div>
+<section class="console" id="keys" aria-label="Demo shortcut reference">
+<div class="strip"><span>Operator desk</span><span>Keyboard</span></div>
+<div class="switcher" role="group" aria-label="Show controls for"><button type="button" aria-pressed="true" disabled>Unity</button><button type="button" aria-pressed="false" disabled>Unreal Engine</button></div>
+<table><thead><tr><th scope="col">Action</th><th scope="col">Unity</th><th scope="col">Unreal</th></tr></thead><tbody><tr><th scope="row">Start shift</th><td>Enter</td><td>Space or Enter</td></tr><tr><th scope="row">Focus camera</th><td>1–4</td><td>1–4</td></tr><tr><th scope="row">Four feeds</th><td>0</td><td>Tab</td></tr><tr><th scope="row">Gate A</th><td>Q</td><td>Q</td></tr><tr><th scope="row">Gate B</th><td>R</td><td>T</td></tr><tr><th scope="row">Leave desk</th><td>Tab</td><td>E</td></tr><tr><th scope="row">Review footage</th><td>V</td><td>J</td></tr><tr><th scope="row">Pause playback</th><td>Space</td><td>P</td></tr><tr><th scope="row">Site change</th><td>B in briefing</td><td>V</td></tr></tbody></table>
+<p id="warning" role="status">Check the column for your engine before changing sites.</p></section>
+</section>
+<article class="sheet" id="start">
+<p class="eyebrow">First run · Single player</p>
+<h2>Start at the camera desk</h2>
+<div class="engines">
+<section><h3>Unity</h3><p class="engine-label">2022.3 LTS · Built-in or URP 14</p>
+<code class="file">Assets/<wbr>DynamicSecurity/<wbr>Scenes/<wbr>NightShift.unity</code>
+<ol><li>Import all files. Choose <strong>Input Manager (Old)</strong> or <strong>Both</strong>. Open NightShift for the depot or MeridianBank for the bank. Add both scenes to Build Settings to switch locations.</li>
+<li>Use <kbd>B</kbd> during briefing to choose the site and <kbd>P</kbd> to change the intruder profile. Press Enter to begin.</li>
+<li>For URP 14, work in a copy. Assign a Universal Renderer pipeline in Graphics and Quality. Choose <strong>Tools → Dynamic Security → Convert kit to URP</strong>. This changes the materials in place.</li></ol></section>
+<section><h3>Unreal Engine</h3><p class="engine-label">5.8 · Blueprint project</p><code class="file">NightWatch.uproject</code>
+<ol><li>Extract the project. Open <code>Content/Devices/Maps</code> and choose CargoDepot or MeridianBank. Press Play.</li>
+<li>Start with Space or Enter. The depot opens in evasion mode. The bank starts in pursuit mode. <kbd>F3</kbd> switches behavior.</li>
+<li>Choose feed 2 and use WASD to pan and tilt. Try <kbd>Z</kbd> and <kbd>X</kbd> to zoom. Press Tab to see all four views.</li></ol></section>
+</div>
+<section class="block" id="dispatch"><h2>Finish a shift</h2>
+<ol><li>Watch camera 2. Close both gates while the intruder is still inside. Wait for both lock confirmations. A moving or obstructed gate can prevent dispatch.</li>
+<li>Check power and leave the desk. In Unity, go through the west door and turn right at A. In Unreal, walk left toward the dispatch station beside A.</li>
+<li>Face the call control and press <kbd>E</kbd> when prompted. If the call fails, check the two locks, power and the intruder’s location again.</li></ol></section>
+<section class="block"><h2>Playback and power</h2>
+<details><summary>Why is part of the recording missing?</summary><p>Playback only covers the current session. A camera that loses power or takes damage can leave gaps. Old footage also expires. In Unity the default is 120 seconds per channel at 160 × 90 and 5 fps. The GPU must support texture arrays and texture copies.</p></details>
+<details><summary>Why does camera 3 stay dark in Unity?</summary><p>Power and physical damage are separate. In NightShift, find the C3 Link beside B in the east hall. In NightWatch for Unreal, approach a damaged unit and use <kbd>B</kbd> to repair it.</p></details>
+<details><summary>How long does backup power last?</summary><p>Unity starts with 75 seconds of backup. The Unreal demo starts a 45-second countdown when power is lost. In both demos, check gate B after an outage.</p></details></section>
+<div class="help" id="help"><p><strong>Need a hand?</strong> Send the pack name, the file or version you downloaded, your engine, operating system and the step that failed. Include the exact error if you have one.</p><a href="mailto:badgertainment@gmail.com">badgertainment@gmail.com</a></div></article>
+<footer class="foot"><span>© 2027 Badgertainment</span><a href="/fab/">All Fab guides</a><a href="/">Full catalogue</a></footer>
+</main>
+</body>
+</html>

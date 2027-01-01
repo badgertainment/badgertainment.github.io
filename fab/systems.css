@@ -1,0 +1,47 @@
+.fab-guide .console{align-self:center;min-width:0;color:#fff1d2;background:#172728;border:2px solid #c29452;outline:4px solid #101917;box-shadow:inset 0 0 0 5px #344441,0 8px #0b1416aa;padding:24px;border-radius:16px}
+.console .strip,.console .readout,.console .remedy{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.console .strip{font-size:15px;line-height:1.3;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:#ffe0a2;padding:0 0 15px;border-bottom:1px solid #d7bc8a50}
+.console .strip span:last-child{text-align:right}
+.console .readout{margin:17px 0 12px}
+.console .readout strong{font:400 clamp(35px,4vw,50px)/1 Caprasimo,Georgia,serif}
+.console .readout b{font-size:21px;color:#a8eac1}
+.console .readout b::before{content:"";display:inline-block;width:.48em;height:.48em;border-radius:50%;margin:0 .45em 2px 0;background:currentColor}
+.console.tripped .readout b{color:#ffa276}
+.console #meter{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin-bottom:19px}
+#meter i{height:13px;background:#445451;border-radius:2px}
+#meter i.on{background:#96dfba}
+#meter i.extra{background:#603d31}
+#meter i.extra.on{background:#ff8355}
+.console button{font:700 18px/1.2 "Alegreya Sans",sans-serif;cursor:pointer;min-height:44px;padding:9px;color:#ffefcf;background:#263b39;border:1px solid #739088;border-radius:7px}
+.console button:focus-visible{outline:3px solid #fcd485;outline-offset:4px}
+.console button[aria-pressed=true]{background:#ffe6b7;color:#153e39;border-color:#ffdc81}
+.console button:not(:disabled):hover{box-shadow:0 0 0 2px #ffe1a2}
+.console button:disabled{cursor:default}
+.console .switches,.console .switcher{display:grid;gap:10px;margin:15px 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.console .switcher{grid-template-columns:1fr 1fr}
+.console .switches button{display:grid;justify-items:center;align-content:center;gap:3px;padding:13px 2px 10px}
+.switches button svg{width:34px;margin:0 0 4px}
+.switches button b{display:inline-block;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#ffecd0;background:#324c47;padding:5px 16px;border-radius:5px;margin-top:5px}
+.switches button[aria-pressed=true] b{background:#186251;color:#f6ffe0}
+.tripped .switches button[aria-pressed=true] b{background:#8e371b;color:#fff1d4}
+.console .remedy{margin-top:16px}
+#tip,#warning{font-size:17px;line-height:1.32;margin:0}
+#tip{min-height:2.64em;flex:1}
+.remedy button{background:#af4228;color:#fff6df;border:2px solid #e28c60;padding:9px 21px}
+.remedy button:disabled{background:#49342b;color:#e6c2a4;border-color:#846451}
+#keys table{width:100%;border-collapse:collapse;line-height:1.18;font-size:17px}
+#keys :is(th,td){padding:6px 3px;border-bottom:1px solid #f8d49928;font-weight:600;text-align:left}
+#keys thead th{font-weight:800;font-size:14px;color:#e4bc77;text-transform:uppercase;letter-spacing:.07em}
+#keys tr>:not(:first-child){text-align:right;font-weight:800}
+#keys td{color:#a8eac1}
+#warning{color:#ffcf9f;margin-top:15px;min-height:2.64em}
+@media(max-width:540px){
+ .fab-guide .console{margin:3px 2px 9px;padding:17px 14px}
+ .console .strip{font-size:13px;letter-spacing:.06em}
+ .console .switches{gap:6px}
+ .console .switches button{font-size:16px}
+ .switches button b{padding:4px 10px}
+ .console .remedy{gap:10px;flex-wrap:wrap}
+ .remedy button{padding:8px 13px}
+ #tip,#warning,#keys table{font-size:16px}
+}

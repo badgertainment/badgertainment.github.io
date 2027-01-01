@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic Electricity &amp; Power System for Fab · Badgertainment</title>
+<meta name="description" content="Test the 7 kW breaker, then open the Unity or Unreal Engine version of Substation 07. Restore power and connect your first circuit.">
+<link rel="canonical" href="https://badgertainment.github.io/fab/electricity/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Badgertainment">
+<meta property="og:title" content="Dynamic Electricity &amp; Power System for Fab · Badgertainment">
+<meta property="og:description" content="Test the 7 kW breaker, then open the Unity or Unreal Engine version of Substation 07. Restore power and connect your first circuit.">
+<meta property="og:url" content="https://badgertainment.github.io/fab/electricity/">
+<meta property="og:image" content="https://badgertainment.github.io/img/series_dread.webp">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/Caprasimo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/fab/guide.css?v=1">
+<link rel="stylesheet" href="/fab/systems.css?v=1">
+<script defer src="/fab/electricity/console.js?v=1"></script>
+</head>
+<body class="fab-guide">
+<header class="topbar"><div class="tb-in">
+<a class="brand" href="/" aria-label="Badgertainment home"><img src="/img/logo.png" alt="" width="44" height="44"><span>Badgertainment</span></a>
+<nav aria-label="Main"><a href="/fab/">Fab guides</a><a class="nav-x" href="/#packs">itch.io packs</a><a href="#help">Support</a><a class="nav-itch nav-fab" href="https://www.fab.com/sellers/Badgertainment">Fab store</a></nav>
+</div></header>
+<main>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/fab/">Fab guides</a><span aria-hidden="true">/</span>Game systems</nav>
+
+<section class="intro">
+<div><p class="eyebrow">Substation 07 · Game demo guide</p>
+<h1>Dynamic Electricity &amp; Power System</h1>
+<p class="hook">The lights are on and the lift is ready. What happens if you start the pump? Try it on this panel, then run the same test in your engine.</p>
+<div class="steps"><a class="btn ghost" href="#start">Open the demo</a><a href="#trip">Reset the breaker</a></div></div>
+<section class="console" id="board" aria-label="Interactive breaker example">
+<div class="strip"><span>Relay panel</span><span>Limit 7 kW</span></div>
+<div class="readout"><strong id="load">7 kW</strong><b id="state">Online</b></div><div id="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="extra"></i><i class="extra"></i><i class="extra"></i><i class="extra"></i></div>
+<div class="switches"><button type="button" data-load="2" aria-pressed="true" disabled><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 24v-3C1 11 8 4 16 4s15 7 4 17v3z M13 28h6 M14 13l2 3 2-3"/></svg><strong>Lights</strong><span>2 kW</span><b aria-hidden="true">On</b></button><button type="button" data-load="5" aria-pressed="true" disabled><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h22v17H5z M16 11v17 M8 7l4-4 4 4 M20 3l4 4 4-4"/></svg><strong>Lift</strong><span>5 kW</span><b aria-hidden="true">On</b></button><button type="button" data-load="4" aria-pressed="false" disabled><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3C14 8 6 15 6 19a10 10 0 0 0 20 0C26 15 18 8 16 3z M11 19q0 4 5 5"/></svg><strong>Pump</strong><span>4 kW</span><b aria-hidden="true">Off</b></button></div>
+<div class="remedy"><p id="tip" role="status" aria-atomic="true">At capacity. Switch on the pump to trip the breaker.</p>
+<button type="button" id="reset" disabled>Reset</button></div>
+<noscript>This example needs JavaScript. The same steps are below.</noscript></section>
+</section>
+<article class="sheet" id="start">
+<p class="eyebrow">First run · Single player</p>
+<h2>Restore power to the lift</h2>
+<p class="hint">The panel above assumes the fuse, generator and cable are ready. The game starts a few steps earlier. The room demo includes brief electrical flashes.</p>
+<div class="engines">
+<section><h3>Unity</h3><p class="engine-label">2022.3 LTS or Unity 6 · Built-in · 0.3.1</p>
+<code class="file">Assets/<wbr>Power/<wbr>Room/<wbr>PowerRoom.unity</code>
+<ol><li>Import the full Unity package into a clean 3D project. Use <strong>Input Manager (Old)</strong> or <strong>Both</strong> under Active Input Handling.</li>
+<li>Open PowerRoom and press Play. To use only the panel, open <code>Assets/Power/Demo/RelayStation.unity</code>.</li></ol></section>
+<section><h3>Unreal Engine</h3><p class="engine-label">5.8 · Blueprint project · 0.4.0</p>
+<code class="file">Station.uproject</code>
+<ol><li>Extract the project and open <strong>Substation07</strong>. Leave the bundled Cable Component plugin enabled.</li>
+<li>Choose Standalone Game for mouse capture and the pause menu. <kbd>Tab</kbd> switches between room and panel and resets the grid.</li></ol></section>
+</div>
+<section class="block" id="trip"><h2>From the workbench to the lift</h2>
+<ol><li>Walk with WASD. Use <kbd>E</kbd> or left click to pick up F1 at the bench. Open the cabinet and insert the fuse.</li>
+<li>Take the yellow plug from the generator and connect it to <strong>GEN IN</strong>. Start the generator.</li>
+<li>Switch on Lights and Lift. They draw 2 and 5 kW. You can now enter the lift.</li>
+<li>Switch on Pump. The 11 kW request trips the breaker. Turn the pump off and press the red Reset button. The lights and lift should come back on.</li></ol></section>
+<section class="block"><h2>Quick fixes</h2>
+<details><summary>Why does Reset do nothing?</summary><p>Selected loads remain in the total during an outage. Reduce the request to 7 kW or less, reset the breaker and check the fuse, cable and generator. Point at the generator and press <kbd>T</kbd> to refuel.</p></details>
+<details><summary>Where is the cable?</summary><p>Press <kbd>Q</kbd> to drop the plug. <kbd>G</kbd> returns a loose plug to the rack beside the generator.</p></details>
+<details><summary>How can I reuse the grid?</summary><p>In Unity, start with <code>Assets/Power/Runtime/PowerGrid.cs</code>. In Unreal, migrate <code>BPC_PowerGrid</code>, call Advance once per frame and bind OnPowerChanged to a device. Keep each zone label aligned with its demand.</p></details></section>
+<div class="help" id="help"><p><strong>Need a hand?</strong> Send the pack name, the file or version you downloaded, your engine, operating system and the step that failed. Include the exact error if you have one.</p><a href="mailto:badgertainment@gmail.com">badgertainment@gmail.com</a></div></article>
+<footer class="foot"><span>© 2027 Badgertainment</span><a href="/fab/">All Fab guides</a><a href="/">Full catalogue</a></footer>
+</main>
+</body>
+</html>
