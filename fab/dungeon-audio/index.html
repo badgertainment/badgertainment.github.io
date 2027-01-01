@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="/fab/library.css?v=1">
 <link rel="stylesheet" href="/fab/catalogue.css?v=1">
 <link rel="stylesheet" href="/fab/editions.css?v=1">
+<link rel="stylesheet" href="/fab/bank.css?v=1">
+<script src="/fab/bank.js?v=1" defer></script>
 </head>
 <body class="fab-guide">
 <header class="topbar"><div class="tb-in">
@@ -27,9 +29,9 @@
 </div></header>
 <main>
 <nav class="crumb" aria-label="Breadcrumb"><a href="/fab/">Fab guides</a><span aria-hidden="true">/</span>PSX Dread</nav>
-<section class="intro"><div><p class="eyebrow">359 recordings · 152 sound groups</p><h1>Retro Dungeon Crawler Audio</h1>
+<section class="intro"><div><p class="eyebrow">359 sound files · 152 sound groups</p><h1>Retro Dungeon Crawler Audio</h1>
 <p class="hook">Follow one spell from the first charge to the impact. Then compare the same hit in Clean and PSX sound.</p>
-<div class="steps"><a class="btn ghost" href="https://vimeo.com/1253400453">Listen on Vimeo ↗</a><a href="#first">Try a spell</a></div></div>
+<div class="steps"><a class="btn ghost" href="https://vimeo.com/1253400453">Listen on Vimeo ↗</a><a href="#first">Try a spell</a><a href="#bank">Find a sound</a></div></div>
 <figure><img class="shot" src="/fab/dungeon-audio/cover.jpg" alt="PSX Dread Retro Dungeon Crawler Audio cover" width="1920" height="1080"><figcaption>Preview · 2 minutes 29 seconds · Use the times below to find a sound.</figcaption></figure></section>
 <article class="sheet editions"><p class="eyebrow">Listening guide</p><h2>Find a chapter</h2>
 <div class="engines"><section><h3>Six spell schools</h3><p>00:07 Fire · 00:13 Ice · 00:19 Lightning<br>00:26 Heal · 00:32 Buff · 00:38 Curse</p>
@@ -43,7 +45,19 @@
 <figure><a href="/fab/dungeon-audio/spells.jpg"><img src="/fab/dungeon-audio/spells.jpg" width="1920" height="1080" alt="Six schools arranged by charge, cast, sustain and impact" loading="lazy"></a><figcaption>Open the chart for the 48 spell recordings.</figcaption></figure></section>
 <section class="block"><h2>Open the demo</h2><div class="engines"><section><h3>Unreal Engine 5.8</h3><p>Open <code>L_PSXDreadDungeonAudio_Demo</code> and find the spell circle. Use <code>BP_SpellCaster</code> to switch elements, then try the trap corridor and five loot chests.</p></section>
 <section><h3>Unity</h3><p>Import <code>PSXDreadDungeonAudio_Unity2022.unitypackage</code>. Open the demo scene and try the spell component. Compare Clean and PSX with the bank switch.</p></section></div></section>
-<div class="block"><h2>Files and playback</h2><details><summary>What does 152 mean?</summary><p>There are 152 sound groups. Alternate takes bring the total to 359 recordings. Those include 327 one-shots and 32 loops. Clean WAV, Clean OGG and PSX WAV give you three versions of each performance.</p></details>
+<section class="block" id="bank" data-groups="152" data-index="/fab/dungeon-audio/paths.json?v=1" aria-labelledby="bank-title">
+<h2 id="bank-title">Find a dungeon sound</h2>
+<p class="hint">Try “fire”, “stat point” or “chest”. Search by group, filename or Unreal asset name. Durations refer to the Clean WAV.</p>
+<fieldset disabled aria-label="Choose a sound and format">
+<label>Search<input type="search" id="bank-query" placeholder="Fire cast" autocomplete="off" maxlength="140"></label>
+<label>Sound group<select id="bank-group"><option>All 152 groups</option></select></label>
+<label>Show paths for<select id="bank-format"><option value="files">WAV and OGG</option><option value="unity">Unity</option><option value="unreal">Unreal Engine</option></select></label>
+<button id="bank-reset" type="button">Clear</button></fieldset>
+<p class="hint" role="status" id="bank-note">Open the sound index with JavaScript, or use <code>sounds.csv</code> in your download.</p>
+<div id="bank-output"></div>
+</section>
+<div class="block"><h2>Files and playback</h2><details><summary>What does 152 mean?</summary><p>Each sound bank groups related files under 152 names. The 359 files include 327 one-shots and 32 loops. Each file comes in Clean WAV, Clean OGG and PSX WAV.</p></details>
+<details><summary>Why do two stat point effects sound alike?</summary><p>In the original files, <code>UI_Stat_Point_Add_02</code> and <code>_03</code> share the same audio. For two distinct tones, alternate <code>_01</code> and <code>_02</code>. In Unity, pass the full filename without the extension to <code>GetClip</code>. In Unreal, select the two individual Sound Waves.</p></details>
 <details><summary>How do I play a trap once?</summary><p>Start with <code>BP_DungeonTrap</code> or the Unity trap component. Arm the trap, play the trigger on contact and stop any sustained sound when the trap resets. Use a fresh one-shot for the end cue.</p></details>
 <details><summary>Where is the PSX version?</summary><p>Open <code>PSX/WAV</code> for the processed takes. Choose <code>Clean/WAV</code> for the 48 kHz masters or <code>Clean/OGG</code> for a smaller file. The Unreal MetaSound sources also expose <code>PSX_Crush</code> and <code>Muffle</code>.</p></details></div><div class="help" id="help"><p><strong>Need a hand?</strong> Send the pack name, the file or version you downloaded, your engine, operating system and the step that failed. Include the exact error if you have one.</p><a href="mailto:badgertainment@gmail.com">badgertainment@gmail.com</a></div></article>
 <footer class="foot"><span>© 2027 Badgertainment</span><a href="/fab/">All Fab guides</a><a href="/">Full catalogue</a></footer>
