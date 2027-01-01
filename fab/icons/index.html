@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find an inventory icon · Badgertainment</title>
+<meta name="description" content="Look up item names and PNG paths across 13 Badgertainment icon packs. Check which filenames and artworks repeat before importing.">
+<link rel="canonical" href="https://badgertainment.github.io/fab/icons/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Badgertainment">
+<meta property="og:title" content="Find an inventory icon · Badgertainment">
+<meta property="og:description" content="Look up item names and PNG paths across 13 Badgertainment icon packs. Check which filenames and artworks repeat before importing.">
+<meta property="og:url" content="https://badgertainment.github.io/fab/icons/">
+<meta property="og:image" content="https://badgertainment.github.io/packs/forage/feature.png">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/Caprasimo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/fab/guide.css?v=1">
+<link rel="stylesheet" href="/fab/catalogue.css?v=1">
+<link rel="stylesheet" href="/fab/library.css?v=1">
+<link rel="stylesheet" href="/fab/icons/finder.css?v=1">
+<script defer src="/fab/icons/finder.js?v=1"></script>
+</head>
+<body class="fab-guide">
+<header class="topbar"><div class="tb-in">
+<a class="brand" href="/" aria-label="Badgertainment home"><img src="/img/logo.png" alt="" width="44" height="44"><span>Badgertainment</span></a>
+<nav aria-label="Main"><a href="/fab/">Fab guides</a><a class="nav-x" href="/#packs">itch.io packs</a><a href="#help">Support</a><a class="nav-itch nav-fab" href="https://www.fab.com/sellers/Badgertainment">Fab store</a></nav>
+</div></header>
+<main>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/fab/">Fab guides</a><span aria-hidden="true">/</span>Icon packs</nav>
+<div class="mast"><p class="eyebrow">13 packs · 14,544 catalogue entries</p>
+<h1>Find an inventory icon</h1>
+<p class="hook">Search by item, category or filename. Find the right pack and check for matching artwork before combining folders.</p></div>
+<section class="sheet icon-search" id="find"><h2>Icon finder</h2>
+<p class="hint">Try <a href="?q=sage#find">sage</a>, <a href="?q=trout#find">trout</a> or <a href="?q=watering+can#find">watering can</a>. Paths point to the 512 px PNG folder.</p>
+<form class="filters" id="choices" action="#find" method="get">
+<label>Search<input type="search" id="query" name="q" placeholder="Name or filename" autocomplete="off" maxlength="110"></label>
+<label>Pack<select id="pack" name="pack"><option value="">All 13 packs</option><option value="potion">Alchemy &amp; Potions Icons (1,032)</option><option value="cooking">Cooking States Icons (1,024)</option><option value="animals">Cozy Animals Icons (1,100)</option><option value="farm">Cozy Farming Icons (1,082)</option><option value="fishing">Cozy Fishing Icons (1,000)</option><option value="food">Cozy Food &amp; Cooking Icons (1,300)</option><option value="home">Cozy Home Decor Icons (1,205)</option><option value="plants">Cozy Plants &amp; Flowers Icons (1,108)</option><option value="craft">Crafting Materials Icons (1,116)</option><option value="rpg">Fantasy Weapons &amp; Armor Icons (1,202)</option><option value="forage">Forest Foraging Icons (1,056)</option><option value="monster">Monster Drops &amp; Loot Icons (1,068)</option><option value="scifi">Sci-Fi Survival Icons (1,251)</option></select></label>
+<label>Show<select id="scope" name="scope"><option value="">All entries</option><option value="art">Matching artwork</option><option value="filename">Reused filenames</option></select></label>
+<button type="reset" class="plain">Clear</button></form>
+<div class="result-bar"><p role="status" id="count">Loading the index…</p><div class="pages"><button type="button" id="prev" disabled>Previous</button><button id="next" type="button" disabled>Next</button></div></div>
+<noscript><p>Use JavaScript to search here, or open <code>items.csv</code> in the PNG pack and filter by name.</p></noscript>
+<ul id="findings"></ul><p class="small" id="copy-note" aria-live="polite"></p>
+</section>
+<section class="sheet directory" id="packs"><p class="eyebrow">Choose a collection</p><h2>Browse by pack</h2><ul class="shelf"><li><a href="?pack=potion#find"><img src="/img/covers/potion.jpg" alt="" width="76" height="60" loading="lazy"><span><strong>Alchemy &amp; Potions Icons</strong><small>1,032 entries</small></span></a></li><li><a href="?pack=cooking#find"><img src="/img/covers/cooking.jpg" alt="" width="76" height="60" loading="lazy"><span><strong>Cooking States Icons</strong><small>1,024 entries</small></span></a></li><li><a href="?pack=animals#find"><img src="/img/covers/animals.jpg" alt="" width="76" height="60" loading="lazy"><span><strong>Cozy Animals Icons</strong><small>1,100 entries</small></span></a></li><li><a href="?pack=farm#find"><img src="/img/covers/farm.jpg" alt="" width="76" height="60" loading="lazy"><span><strong>Cozy Farming Icons</strong><small>1,082 entries</small></span></a></li><li><a href="?pack=fishing#find"><img src="/img/covers/fishing.jpg" alt="" width="76" height="60" loading="lazy"><span><strong>Cozy Fishing Icons</strong><small>1,000 entries</small></span></a></li><li><a href="?pack=food#find"><img src="/img/covers/food.jpg" alt="" width="76" height="60" loading="lazy"><span><strong>Cozy Food &amp; Cooking Icons</strong><small>1,300 entries</small></span></a></li><li><a href="?pack=home#find"><img src="/img/covers/home.jpg" alt="" width="76" height="60" loading="lazy"><span><strong>Cozy Home Decor Icons</strong><small>1,205 entries</small></span></a></li><li><a href="?pack=plants#find"><img src="/img/covers/plants.jpg" alt="" width="76" height="60" loading="lazy"><span><strong>Cozy Plants &amp; Flowers Icons</strong><small>1,108 entries</small></span></a></li><li><a href="?pack=craft#find"><img src="/img/covers/craft.jpg" alt="" width="76" height="60" loading="lazy"><span><strong>Crafting Materials Icons</strong><small>1,116 entries</small></span></a></li><li><a href="?pack=rpg#find"><img src="/img/covers/rpg.jpg" alt="" width="76" height="60" loading="lazy"><span><strong>Fantasy Weapons &amp; Armor Icons</strong><small>1,202 entries</small></span></a></li><li><a href="?pack=forage#find"><img src="/img/covers/forage.jpg" alt="" width="76" height="60" loading="lazy"><span><strong>Forest Foraging Icons</strong><small>1,056 entries</small></span></a></li><li><a href="?pack=monster#find"><img src="/img/covers/monster.jpg" alt="" width="76" height="60" loading="lazy"><span><strong>Monster Drops &amp; Loot Icons</strong><small>1,068 entries</small></span></a></li><li><a href="?pack=scifi#find"><img src="/img/covers/scifi.jpg" alt="" width="76" height="60" loading="lazy"><span><strong>Sci-Fi Survival Icons</strong><small>1,251 entries</small></span></a></li></ul></section>
+<section class="sheet"><h2>Using several packs together</h2><details><summary>What counts as an icon?</summary><p>There are 14,544 named entries. The 512 px folders contain 14,401 distinct PNG files. For example, a single herb can appear in two themed collections. The four resolutions, silhouettes and 48 shared interface elements are counted separately from the icon list.</p></details>
+<details><summary>How do I combine two packs?</summary><p>Keep each pack in its own folder. Across all 13 packs, 281 filenames repeat. In one flat folder, 298 files could be overwritten. Use the relative path here as a lookup key. If your tool requires a flat folder, prefix a copy with its pack name and update your own references. Keep the original filenames for the supplied atlases.</p></details>
+<details><summary>Which file should I import?</summary><p>Use <code>512px</code> for the largest PNGs. For a smaller inventory slot, open <code>256px</code>, <code>128px</code> or <code>64px</code>. Each size keeps the same name. For an undiscovered item, look in <code>Silhouettes</code>. Open <code>items.csv</code> in your pack to see any extra columns.</p></details>
+<details><summary>Do the search results include UI pieces?</summary><p>No. All 13 packs share one set of 48 slots, panels, buttons, bars and badges. Import <code>UI/Large</code> or <code>UI/Small</code> once.</p></details>
+<details><summary>Where is the artwork?</summary><p>This directory lists filenames from the 2.0 PNG archives. Download the artwork through the store where you own the pack. If you are using Unreal Engine, follow the icon browser map included with the project. The filenames here refer to PNGs.</p></details><div class="help" id="help"><p><strong>Need a hand?</strong> Send the pack name, the file or version you downloaded, your engine, operating system and the step that failed. Include the exact error if you have one.</p><a href="mailto:badgertainment@gmail.com">badgertainment@gmail.com</a></div></section>
+<footer class="foot"><span>© 2027 Badgertainment</span><a href="/fab/">All Fab guides</a><a href="/">Full catalogue</a></footer>
+</main>
+</body>
+</html>

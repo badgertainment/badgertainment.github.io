@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSX Dread · Retro Dungeon Crawler Audio · Badgertainment</title>
+<meta name="description" content="Find the six spells, trap corridor and Clean versus PSX demo. Choose the correct download and trigger a spell in four phases.">
+<link rel="canonical" href="https://badgertainment.github.io/fab/dungeon-audio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Badgertainment">
+<meta property="og:title" content="PSX Dread · Retro Dungeon Crawler Audio · Badgertainment">
+<meta property="og:description" content="Find the six spells, trap corridor and Clean versus PSX demo. Choose the correct download and trigger a spell in four phases.">
+<meta property="og:url" content="https://badgertainment.github.io/fab/dungeon-audio/">
+<meta property="og:image" content="https://badgertainment.github.io/fab/dungeon-audio/cover.jpg">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/Caprasimo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/fab/guide.css?v=1">
+<link rel="stylesheet" href="/fab/library.css?v=1">
+<link rel="stylesheet" href="/fab/catalogue.css?v=1">
+<link rel="stylesheet" href="/fab/editions.css?v=1">
+</head>
+<body class="fab-guide">
+<header class="topbar"><div class="tb-in">
+<a class="brand" href="/" aria-label="Badgertainment home"><img src="/img/logo.png" alt="" width="44" height="44"><span>Badgertainment</span></a>
+<nav aria-label="Main"><a href="/fab/">Fab guides</a><a class="nav-x" href="/#packs">itch.io packs</a><a href="#help">Support</a><a class="nav-itch nav-fab" href="https://www.fab.com/sellers/Badgertainment">Fab store</a></nav>
+</div></header>
+<main>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/fab/">Fab guides</a><span aria-hidden="true">/</span>PSX Dread</nav>
+<section class="intro"><div><p class="eyebrow">359 recordings · 152 sound groups</p><h1>Retro Dungeon Crawler Audio</h1>
+<p class="hook">Follow one spell from the first charge to the impact. Then compare the same hit in Clean and PSX sound.</p>
+<div class="steps"><a class="btn ghost" href="https://vimeo.com/1253400453">Listen on Vimeo ↗</a><a href="#first">Try a spell</a></div></div>
+<figure><img class="shot" src="/fab/dungeon-audio/cover.jpg" alt="PSX Dread Retro Dungeon Crawler Audio cover" width="1920" height="1080"><figcaption>Preview · 2 minutes 29 seconds · Use the times below to find a sound.</figcaption></figure></section>
+<article class="sheet editions"><p class="eyebrow">Listening guide</p><h2>Find a chapter</h2>
+<div class="engines"><section><h3>Six spell schools</h3><p>00:07 Fire · 00:13 Ice · 00:19 Lightning<br>00:26 Heal · 00:32 Buff · 00:38 Curse</p>
+<p>Each school has one charge loop, three casts, one sustain loop and three impacts.</p></section>
+<section><h3>Dungeon encounters</h3><p>00:44 Loot · 00:57 Trap corridor · 01:11 Grid movement<br>01:21 Skeleton fight · 01:31 Slime fight</p>
+<p>01:53 Ambience · 02:07 Loop point<br>02:13 Clean and PSX comparison</p></section></div>
+<section class="block tryit" id="first"><div><p class="eyebrow">First interaction</p><h2>Cast a fire spell</h2>
+<ol><li>Loop <code>Spell_Fire_Charge_Loop</code> while the button is held. Fade it out if the action is cancelled.</li>
+<li>On release, play one cast. Keep <code>Spell_Fire_Sustain_Loop</code> active only while the effect continues.</li>
+<li>Stop the loop and trigger one impact on contact. Rotate takes to avoid identical hits.</li></ol></div>
+<figure><a href="/fab/dungeon-audio/spells.jpg"><img src="/fab/dungeon-audio/spells.jpg" width="1920" height="1080" alt="Six schools arranged by charge, cast, sustain and impact" loading="lazy"></a><figcaption>Open the chart for the 48 spell recordings.</figcaption></figure></section>
+<section class="block"><h2>Open the demo</h2><div class="engines"><section><h3>Unreal Engine 5.8</h3><p>Open <code>L_PSXDreadDungeonAudio_Demo</code> and find the spell circle. Use <code>BP_SpellCaster</code> to switch elements, then try the trap corridor and five loot chests.</p></section>
+<section><h3>Unity</h3><p>Import <code>PSXDreadDungeonAudio_Unity2022.unitypackage</code>. Open the demo scene and try the spell component. Compare Clean and PSX with the bank switch.</p></section></div></section>
+<div class="block"><h2>Files and playback</h2><details><summary>What does 152 mean?</summary><p>There are 152 sound groups. Alternate takes bring the total to 359 recordings. Those include 327 one-shots and 32 loops. Clean WAV, Clean OGG and PSX WAV give you three versions of each performance.</p></details>
+<details><summary>How do I play a trap once?</summary><p>Start with <code>BP_DungeonTrap</code> or the Unity trap component. Arm the trap, play the trigger on contact and stop any sustained sound when the trap resets. Use a fresh one-shot for the end cue.</p></details>
+<details><summary>Where is the PSX version?</summary><p>Open <code>PSX/WAV</code> for the processed takes. Choose <code>Clean/WAV</code> for the 48 kHz masters or <code>Clean/OGG</code> for a smaller file. The Unreal MetaSound sources also expose <code>PSX_Crush</code> and <code>Muffle</code>.</p></details></div><div class="help" id="help"><p><strong>Need a hand?</strong> Send the pack name, the file or version you downloaded, your engine, operating system and the step that failed. Include the exact error if you have one.</p><a href="mailto:badgertainment@gmail.com">badgertainment@gmail.com</a></div></article>
+<footer class="foot"><span>© 2027 Badgertainment</span><a href="/fab/">All Fab guides</a><a href="/">Full catalogue</a></footer>
+</main>
+</body>
+</html>

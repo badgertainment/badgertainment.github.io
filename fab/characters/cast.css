@@ -1,0 +1,22 @@
+.fab-guide #clips{margin-bottom:26px}
+#clips .clip-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:15px;margin:24px 0 15px}
+#clips :is(label,select,button){font-size:17px;font-family:inherit;font-weight:750;color:var(--forest);min-width:0}
+#clips :is(select,button){min-height:43px;line-height:1.2;border-radius:6px;border:1px solid #867455;background:#fff9e6;padding:8px 12px}
+#clips select{width:100%;display:block;margin-top:6px}
+#clips button{background:var(--forest);color:#fff4db;cursor:pointer;font-size:16px}
+#clips .examples{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+#clips .examples span{font-size:16px;color:#783d26;font-weight:800;margin-right:4px}
+#clips .examples button{font-size:15px;background:#fff7e5;color:var(--forest);min-height:36px}
+#clips button:hover,#clips button:focus-visible{background:#884126;color:#fff}
+#clips :is(select,button):focus-visible{outline:3px solid #b75828;outline-offset:3px}
+#clip-rows>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:15px;padding:14px 0;border-top:1px solid #b29862}
+#clip-rows p{font-weight:800;font-size:18px;line-height:1.32;color:var(--forest)}
+#clip-rows span{display:block;color:var(--soft);font-size:15px;font-weight:600}
+#clip-rows code{display:block;font-size:14px;overflow-wrap:anywhere;user-select:all}
+#clip-rows code+code{margin-top:6px}
+#clip-state{font-size:16px;margin:0 0 12px}
+@media(max-width:680px){
+ #clips .clip-filters,#clip-rows>div{grid-template-columns:minmax(0,1fr);gap:8px}
+ #clips .examples span{width:100%}
+ #clip-rows code{font-size:13px}
+}

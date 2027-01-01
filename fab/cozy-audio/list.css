@@ -1,0 +1,22 @@
+.fab-guide .hook .cream {color:#ffe1a3}
+#library #findings>li {grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:10px 22px}
+#library #findings span {margin-top:4px}
+#library #findings .location {overflow-wrap:anywhere}
+#library #findings details code {background:#fff8e5a0;padding:7px;border-radius:4px}
+#library #audio-link {font-size:17px}
+.fab-guide .audio-list {display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;margin:23px 0 0;list-style:none;padding:0}
+.fab-guide .audio-list li {margin:0;padding:0}
+.fab-guide .audio-list article {display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:12px 15px;align-items:start;padding:18px 19px;background:#fff8e5a0;border:1px solid #c6a97b;border-radius:9px;height:100%}
+.fab-guide .audio-list img {border-radius:5px;object-fit:cover;width:100%;height:auto}
+.fab-guide .audio-list h3 {font:400 22px/1.14 Caprasimo, Georgia, serif;color:#164044;margin:0}
+.fab-guide .audio-list article span {font-size:16px;font-weight:700;color:#793f27}
+.fab-guide .audio-list p {grid-column:1/-1;font-size:17px;margin:0;line-height:1.45}
+.fab-guide .audio-list p:last-child {display:flex;flex-wrap:wrap;gap:7px 18px}
+@media(max-width:820px) {
+ .fab-guide .audio-list {grid-template-columns:1fr}
+}
+@media(max-width:680px) {
+ #library #findings>li {grid-template-columns:minmax(0,1fr);gap:9px}
+ .fab-guide .audio-list article {grid-template-columns:54px minmax(0,1fr);padding:15px 14px;gap:11px}
+ .fab-guide .audio-list h3 {font-size:19px}
+}

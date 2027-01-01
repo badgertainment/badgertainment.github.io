@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen &amp; Cooking or Kitchen &amp; Shopkeeper · Badgertainment</title>
+<meta name="description" content="Compare two real sound examples, learn what the file counts mean and set up a cooking event or shop counter.">
+<link rel="canonical" href="https://badgertainment.github.io/fab/kitchen/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Badgertainment">
+<meta property="og:title" content="Kitchen &amp; Cooking or Kitchen &amp; Shopkeeper · Badgertainment">
+<meta property="og:description" content="Compare two real sound examples, learn what the file counts mean and set up a cooking event or shop counter.">
+<meta property="og:url" content="https://badgertainment.github.io/fab/kitchen/">
+<meta property="og:image" content="https://badgertainment.github.io/fab/kitchen/shopkeeper.jpg">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/fonts/Caprasimo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/fab/guide.css?v=1">
+<link rel="stylesheet" href="/fab/library.css?v=1">
+<link rel="stylesheet" href="/fab/catalogue.css?v=1">
+<link rel="stylesheet" href="/fab/editions.css?v=1">
+</head>
+<body class="fab-guide">
+<header class="topbar"><div class="tb-in">
+<a class="brand" href="/" aria-label="Badgertainment home"><img src="/img/logo.png" alt="" width="44" height="44"><span>Badgertainment</span></a>
+<nav aria-label="Main"><a href="/fab/">Fab guides</a><a class="nav-x" href="/#packs">itch.io packs</a><a href="#help">Support</a><a class="nav-itch nav-fab" href="https://www.fab.com/sellers/Badgertainment">Fab store</a></nav>
+</div></header>
+<main>
+<nav class="crumb" aria-label="Breadcrumb"><a href="/fab/">Fab guides</a><span aria-hidden="true">/</span>Kitchen audio</nav>
+<div class="mast"><p class="eyebrow">Compare the two libraries</p><h1>Which kitchen pack fits your game?</h1>
+<p class="hook">For a pan that sizzles when food hits it, start with Kitchen &amp; Cooking. For a grill that changes as the food cooks, or a shop with a till, try Kitchen &amp; Shopkeeper.</p></div>
+<article class="sheet editions" id="compare">
+<p class="eyebrow">Audio examples · No backing music</p><h2>Listen to the difference</h2>
+<div class="engines"><section id="cooking"><h3>Cozy Kitchen &amp; Cooking SFX</h3><p class="engine-label">392 files · 64 actions · Edition 3.0</p>
+<div class="soundcheck"><p class="eyebrow">From board to plate · 8 seconds</p><audio aria-label="From board to plate sample" controls preload="metadata" src="/fab/kitchen/skillet.m4a"><a href="/fab/kitchen/skillet.m4a">Open excerpt</a></audio><p>Chop, drop the food into a sizzling pan, flip it and set a plate down.</p></div>
+<p>350 mono effects and 42 stereo loops. The WAV archive and Unreal project contain the same performances. The project includes 253 Sound Cues.</p>
+<p><a href="https://vimeo.com/1258031289">Watch the 52-second demo ↗</a><br>00:13 Stove · 00:19 Simmer · 00:45 Service</p>
+<p><a href="/fab/cozy-audio/?pack=kitchen-sfx#library">Find a take in the WAV archive →</a></p></section>
+<section id="shop"><h3>Cozy Kitchen &amp; Shopkeeper SFX</h3><p class="engine-label">349 files · 140 sound groups</p>
+<div class="soundcheck"><p class="eyebrow">At the register · 8 seconds</p><audio aria-label="At the register sample" controls preload="metadata" src="/fab/kitchen/register.m4a"><a href="/fab/kitchen/register.m4a">Open excerpt</a></audio><p>Ring up a sale, open the drawer, count the coins and push the drawer shut.</p></div>
+<p>Use cooking stations, stock the shelves and serve a customer. Choose Clean or LoFi sound. The Unity and Unreal files include separate examples.</p>
+<p><a href="https://vimeo.com/1253319988">Watch the 2:28 demo ↗</a><br>00:24 Pan · 01:27 Counter · 02:13 Clean and LoFi</p>
+<p><a href="#stages">See all 16 cooking loops →</a></p></section></div>
+<div class="block"><h2>Try one interaction</h2><div class="engines"><section><h3>Kitchen &amp; Cooking</h3><ol>
+<li>Start the pan loop <code>K10</code>. Fade it in as the pan heats up.</li>
+<li>Trigger <code>K11</code> once when the food lands. Keep the first loop running.</li>
+<li>Fade out <code>K10</code> and play <code>K27</code> as the plate touches the counter. Open <code>Sounds.csv</code> for alternate takes.</li></ol></section>
+<section><h3>Kitchen &amp; Shopkeeper</h3><ol>
+<li>In Unreal Engine 5.8 open <code>L_CozyKitchenShopSFX_Demo</code>. Find <code>BP_CookingStation</code> and try automatic cooking.</li>
+<li>For live control, use <code>MSS_CookingState</code> and change Progress. With the Unity package, use the <code>CookingStateAudio</code> component instead.</li>
+<li>Add a separate register sound when the sale completes. Match it to the drawer animation.</li></ol></section></div></div>
+<section class="block tryit" id="stages"><div><p class="eyebrow">Kitchen &amp; Shopkeeper</p><h2>One loop per stage</h2>
+<p>Pan, pot, oven and grill each have four recordings. The chart shows the waveform of each Clean WAV and its duration, rounded to a millisecond.</p>
+<p><a href="/fab/kitchen/cooking-states.png">Open the full timing chart ↗</a></p></div>
+<figure><a href="/fab/kitchen/cooking-states.png"><img src="/fab/kitchen/cooking-states.png" alt="Pan, pot, oven and grill each have four loops of about 12 seconds" width="1920" height="1080" loading="lazy"></a></figure></section>
+<div class="block"><h2>Files and timing</h2><details><summary>Are these two versions of the same pack?</summary><p>They are separate recordings and libraries. Kitchen &amp; Cooking focuses on individual actions. Kitchen &amp; Shopkeeper adds a shop counter, four cooking stations, state changes and a Unity component. The 3.0 version number applies to Kitchen &amp; Cooking.</p></details>
+<details><summary>How are the Shopkeeper sounds counted?</summary><p>Its sound bank groups alternate takes under 140 entries. The 349 files include 323 one-shots and 26 loops. The 349 Clean WAV, 349 Clean OGG and 349 LoFi WAV files offer three ways to use the same collection.</p></details>
+<details><summary>How do the four cooking stages blend?</summary><p>Set the station and drive Progress from 0 to 1. The system blends Raw, Cooking, Done and Burnt. Every loop lasts about 12 seconds. The exact lengths vary between 11.976 and 12.024 seconds in the Clean WAV files. Let each clip loop at its own endpoint. Use progress thresholds to trigger the warning or completion sound.</p></details>
+<details><summary>Can I use the recordings without an engine?</summary><p>Yes. Choose the WAV archive in Kitchen &amp; Cooking, or the WAV and OGG archive in Kitchen &amp; Shopkeeper. The Shopkeeper package folders are <code>Clean/WAV</code>, <code>Clean/OGG</code> and <code>LoFi/WAV</code>. Check the purchase page for the included formats.</p></details></div><div class="help" id="help"><p><strong>Need a hand?</strong> Send the pack name, the file or version you downloaded, your engine, operating system and the step that failed. Include the exact error if you have one.</p><a href="mailto:badgertainment@gmail.com">badgertainment@gmail.com</a></div></article>
+<footer class="foot"><span>© 2027 Badgertainment</span><a href="/fab/">All Fab guides</a><a href="/">Full catalogue</a></footer>
+</main>
+</body>
+</html>
